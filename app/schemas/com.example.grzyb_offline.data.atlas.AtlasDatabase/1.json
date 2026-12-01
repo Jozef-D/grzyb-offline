@@ -1,0 +1,241 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "5834474240913d31cb705f90b5fa046c",
+    "entities": [
+      {
+        "tableName": "species",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`gbifKey` INTEGER NOT NULL, `nameLat` TEXT NOT NULL, `namePl` TEXT, `genus` TEXT, `family` TEXT, `category` TEXT NOT NULL, `description` TEXT, `habitat` TEXT, `monthFrom` INTEGER, `monthTo` INTEGER, `preparation` TEXT, PRIMARY KEY(`gbifKey`))",
+        "fields": [
+          {
+            "fieldPath": "gbifKey",
+            "columnName": "gbifKey",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameLat",
+            "columnName": "nameLat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namePl",
+            "columnName": "namePl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "genus",
+            "columnName": "genus",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "family",
+            "columnName": "family",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "habitat",
+            "columnName": "habitat",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "monthFrom",
+            "columnName": "monthFrom",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "monthTo",
+            "columnName": "monthTo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "preparation",
+            "columnName": "preparation",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "gbifKey"
+          ]
+        }
+      },
+      {
+        "tableName": "species_image",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `gbifKey` INTEGER NOT NULL, `path` TEXT NOT NULL, `author` TEXT, `license` TEXT, `sourceUrl` TEXT, FOREIGN KEY(`gbifKey`) REFERENCES `species`(`gbifKey`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gbifKey",
+            "columnName": "gbifKey",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "path",
+            "columnName": "path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "author",
+            "columnName": "author",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "license",
+            "columnName": "license",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceUrl",
+            "columnName": "sourceUrl",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_species_image_gbifKey",
+            "unique": false,
+            "columnNames": [
+              "gbifKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_species_image_gbifKey` ON `${TABLE_NAME}` (`gbifKey`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "species",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "gbifKey"
+            ],
+            "referencedColumns": [
+              "gbifKey"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "lookalike",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`gbifKey` INTEGER NOT NULL, `lookalikeKey` INTEGER NOT NULL, `note` TEXT, PRIMARY KEY(`gbifKey`, `lookalikeKey`), FOREIGN KEY(`gbifKey`) REFERENCES `species`(`gbifKey`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`lookalikeKey`) REFERENCES `species`(`gbifKey`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "gbifKey",
+            "columnName": "gbifKey",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lookalikeKey",
+            "columnName": "lookalikeKey",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "gbifKey",
+            "lookalikeKey"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lookalike_lookalikeKey",
+            "unique": false,
+            "columnNames": [
+              "lookalikeKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lookalike_lookalikeKey` ON `${TABLE_NAME}` (`lookalikeKey`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "species",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "gbifKey"
+            ],
+            "referencedColumns": [
+              "gbifKey"
+            ]
+          },
+          {
+            "table": "species",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "lookalikeKey"
+            ],
+            "referencedColumns": [
+              "gbifKey"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "atlas_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`metaKey` TEXT NOT NULL, `metaValue` TEXT NOT NULL, PRIMARY KEY(`metaKey`))",
+        "fields": [
+          {
+            "fieldPath": "metaKey",
+            "columnName": "metaKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metaValue",
+            "columnName": "metaValue",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "metaKey"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5834474240913d31cb705f90b5fa046c')"
+    ]
+  }
+}
